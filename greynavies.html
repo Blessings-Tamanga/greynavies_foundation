@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Greynavies Foundation | Every girl in school. Every child learning.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1d2733;
+            --muted: #5b6674;
+            --bg: #fff;
+            --mist: #f2f5f9;
+            --line: #dde3ea;
+            --blue: #1f5fbf;
+            --blue2: #4a8bea;
+            --navy: #0e2747;
+            --sky: #e1ecfb;
+            --on-navy: #dbe6f5;
+            --card: #fff;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --ink: #e8edf3;
+                --muted: #a3aebb;
+                --bg: #10151c;
+                --mist: #161d27;
+                --line: #27313e;
+                --blue: #6aa3f5;
+                --blue2: #3b78d8;
+                --navy: #0a1930;
+                --sky: #1a2a42;
+                --card: #18202b;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --ink: #e8edf3;
+            --muted: #a3aebb;
+            --bg: #10151c;
+            --mist: #161d27;
+            --line: #27313e;
+            --blue: #6aa3f5;
+            --blue2: #3b78d8;
+            --navy: #0a1930;
+            --sky: #1a2a42;
+            --card: #18202b;
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px))
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 16px/1.65 Figtree, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Sans-serif;
+            font-weight: 500;
+            line-height: 1.15;
+            margin: 0;
+            letter-spacing: -.01em
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.4rem)
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3.6vw, 2.7rem)
+        }
+
+        h3 {
+            font-size: 1.25rem
+        }
+
+        p {
+            margin: 0
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--blue2);
+            outline-offset: 3px
+        }
+
+        .wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            padding: 88px 0
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 56ch
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: transform .15s, box-shadow .15s
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue2), var(--blue));
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(31, 95, 191, .28)
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px)
+        }
+
+        .btn-ghost {
+            border-color: rgba(255, 255, 255, .5);
+            color: #fff
+        }
+
+        .btn-line {
+            border-color: var(--line);
+            color: var(--ink)
+        }
+
+        /* nav */
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 30
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: Sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem
+        }
+
+        .logo small {
+            display: block;
+            font: 500 .7rem Figtree;
+            color: var(--muted);
+            letter-spacing: .02em
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            font-weight: 500
+        }
+
+        .links a:not(.btn):hover {
+            color: var(--blue)
+        }
+
+        /* hero */
+        .hero {
+            background: radial-gradient(900px 500px at 85% 10%, rgba(74, 139, 234, .45), transparent 60%), linear-gradient(160deg, #243142 0%, var(--navy) 55%, #1a4a8a 120%);
+            color: #fff;
+            padding: 96px 0 0;
+            overflow: hidden
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 48px;
+            align-items: center
+        }
+
+        .hero p.lead {
+            color: var(--on-navy);
+            font-size: 1.15rem;
+            margin: 24px 0 32px
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .hero-art {
+            aspect-ratio: 1/1.05;
+            border-radius: 28px 28px 0 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03));
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-bottom: 0;
+            position: relative;
+            display: grid;
+            place-items: end center
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 72px;
+            border-top: 1px solid rgba(255, 255, 255, .18)
+        }
+
+        .stat {
+            padding: 28px 24px 32px 0
+        }
+
+        .stat+.stat {
+            padding-left: 24px;
+            border-left: 1px solid rgba(255, 255, 255, .18)
+        }
+
+        .stat b {
+            display: block;
+            font: 500 2.4rem Sans-serif
+        }
+
+        .stat span {
+            color: var(--on-navy);
+            font-size: .92rem
+        }
+
+
+        /* real photos */
+        .hero-art img, .photo > img, .prog .top img, .portrait img, .post .img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .hero-art {
+            overflow: hidden
+        }
+
+        .hero-art img {
+            position: absolute;
+            inset: 0;
+            object-position: 50% 30%
+        }
+
+        .photo > img {
+            position: absolute;
+            inset: 0;
+            object-position: 30% 25%
+        }
+
+        .prog .top {
+            position: relative;
+            overflow: hidden
+        }
+
+        .prog .top img {
+            position: absolute;
+            inset: 0
+        }
+
+        .prog .top::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, var(--tint))
+        }
+
+        .p3 .top img { object-position: 50% 28% }
+        .p1 .top img { object-position: 50% 35% }
+
+        .p1 { --tint: rgba(26, 37, 53, .55) }
+        .p2 { --tint: rgba(20, 64, 127, .5) }
+        .p3 { --tint: rgba(70, 84, 106, .5) }
+
+        .prog .top svg {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            z-index: 1;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            border-radius: 50%;
+            background: rgba(14, 39, 71, .55);
+            backdrop-filter: blur(6px)
+        }
+
+        .portrait img {
+            border-radius: 24px;
+            object-position: 50% 20%
+        }
+
+        .post .img {
+            overflow: hidden
+        }
+
+        /* mission */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center
+        }
+
+        .photo {
+            aspect-ratio: 4/3.2;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--sky), #c4d9f5 60%, #9fbfe8);
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            place-items: center
+        }
+
+        .quote-card {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: var(--navy);
+            color: #fff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            font-family: Sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.4
+        }
+
+        .mission p+p {
+            margin-top: 16px
+        }
+
+        .mission h2 {
+            margin-bottom: 24px
+        }
+
+        /* programmes */
+        .band {
+            background: var(--mist)
+        }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 32px;
+            margin-bottom: 48px;
+            flex-wrap: wrap
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px
+        }
+
+        .prog {
+            border-radius: 22px;
+            overflow: hidden;
+            color: #fff;
+            display: flex;
+            flex-direction: column
+        }
+
+        .prog .top {
+            height: 190px;
+            display: grid;
+            place-items: center
+        }
+
+        .prog .body {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .prog p {
+            opacity: .88;
+            font-size: .96rem
+        }
+
+        .prog a {
+            margin-top: auto;
+            padding-top: 14px;
+            font-weight: 600
+        }
+
+        .p1 {
+            background: linear-gradient(160deg, #2f3d50, #1a2535)
+        }
+
+        .p1 .top {
+            background: linear-gradient(135deg, #46576e, #2f3d50)
+        }
+
+        .p2 {
+            background: linear-gradient(160deg, #2a6bd0, #14407f)
+        }
+
+        .p2 .top {
+            background: linear-gradient(135deg, #5b9af0, #2a6bd0)
+        }
+
+        .p3 {
+            background: linear-gradient(160deg, #6f7e92, #46546a)
+        }
+
+        .p3 .top {
+            background: linear-gradient(135deg, #9aa8ba, #6f7e92)
+        }
+
+        /* pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 56px
+        }
+
+        .pillar {
+            padding: 26px 0;
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 16px
+        }
+
+        .pillar .ic {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--sky);
+            color: var(--blue);
+            display: grid;
+            place-items: center
+        }
+
+        .pillar p {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-top: 4px
+        }
+
+        /* director */
+        .director {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 64px;
+            align-items: center
+        }
+
+        .portrait {
+            aspect-ratio: 4/5;
+            border-radius: 24px;
+            background: linear-gradient(160deg, #c9d3df, #8a9bb0);
+            display: grid;
+            place-items: end center;
+            position: relative
+        }
+
+        .portrait::after {
+            content: "";
+            position: absolute;
+            right: -14px;
+            bottom: -14px;
+            width: 60%;
+            height: 60%;
+            border: 3px solid var(--blue2);
+            border-radius: 24px;
+            z-index: -1
+        }
+
+        blockquote {
+            margin: 24px 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--blue2);
+            font: 500 1.4rem/1.4 Sans-serif
+        }
+
+        /* why */
+        .why {
+            background: linear-gradient(160deg, #162130, var(--navy));
+            color: #fff
+        }
+
+        .why .lead {
+            color: var(--on-navy)
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 48px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .why-grid div {
+            padding: 28px;
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .why-grid div+div {
+            border-left: 1px solid rgba(255, 255, 255, .16)
+        }
+
+        .why-grid p {
+            color: var(--on-navy);
+            font-size: .93rem;
+            margin-top: 8px
+        }
+
+        /* news */
+        .news {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px
+        }
+
+        .post {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow .2s
+        }
+
+        .post:hover {
+            box-shadow: 0 12px 32px rgba(14, 39, 71, .12)
+        }
+
+        .post .img {
+            height: 170px
+        }
+
+        .post .txt {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1
+        }
+
+        .meta {
+            font-size: .82rem;
+            color: var(--muted)
+        }
+
+        .post p {
+            color: var(--muted);
+            font-size: .94rem
+        }
+
+        /* donate */
+        .donate {
+            background: linear-gradient(135deg, #1a4a8a, var(--blue) 60%, var(--blue2));
+            color: #fff
+        }
+
+        .donate-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        .donate .lead {
+            color: #e7f0fd;
+            margin-top: 16px
+        }
+
+        .panel {
+            background: var(--card);
+            color: var(--ink);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 50px rgba(8, 24, 48, .3)
+        }
+
+        .freq,
+        .amts {
+            display: grid;
+            gap: 10px
+        }
+
+        .freq {
+            grid-template-columns: 1fr 1fr;
+            background: var(--mist);
+            padding: 5px;
+            border-radius: 999px;
+            margin-bottom: 20px
+        }
+
+        .amts {
+            grid-template-columns: repeat(4, 1fr);
+            margin-bottom: 16px
+        }
+
+        .chip {
+            padding: 12px 0;
+            border-radius: 12px;
+            border: 1.5px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font: 600 1rem Figtree;
+            cursor: pointer
+        }
+
+        .freq .chip {
+            border: 0;
+            border-radius: 999px
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff
+        }
+
+        .panel input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit
+        }
+
+        .impact {
+            margin: 18px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--sky);
+            color: var(--ink);
+            font-size: .95rem
+        }
+
+        .panel .btn {
+            width: 100%;
+            justify-content: center
+        }
+
+        /* involved & partners */
+        .three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px
+        }
+
+        .act {
+            padding: 30px;
+            border-radius: 20px;
+            background: var(--mist)
+        }
+
+        .act p {
+            color: var(--muted);
+            margin: 8px 0 16px
+        }
+
+        .act a {
+            color: var(--blue);
+            font-weight: 600
+        }
+
+        .partners {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px
+        }
+
+        .partners span {
+            padding: 10px 20px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        /* newsletter + footer */
+        .sub {
+            background: var(--sky);
+            padding: 56px 0
+        }
+
+        .sub-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap
+        }
+
+        .sub form {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px
+        }
+
+        .sub input {
+            flex: 1;
+            padding: 13px 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit
+        }
+
+        footer {
+            background: #161d27;
+            color: #c9d2dd;
+            padding: 64px 0 32px
+        }
+
+        footer .grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 40px
+        }
+
+        footer h4 {
+            margin: 0 0 14px;
+            color: #fff;
+            font-size: .95rem
+        }
+
+        footer a {
+            display: block;
+            padding: 3px 0;
+            color: #c9d2dd
+        }
+
+        footer a:hover {
+            color: #fff
+        }
+
+        footer .copy {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #2a3440;
+            font-size: .85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 20px);
+            background: var(--navy);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 40
+        }
+
+        #toast.on {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        /* ===== Scroll & Load Animations ===== */
+
+/* Initial hidden state */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2, .65, .3, 1);
+}
+
+/* When element enters viewport */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Different animation directions */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(.92);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal-left.active,
+.reveal-right.active,
+.reveal-scale.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* Staggered animation delays */
+.delay-1 { transition-delay: .15s; }
+.delay-2 { transition-delay: .3s; }
+.delay-3 { transition-delay: .45s; }
+
+/* Initial page load */
+.load-in {
+    animation: loadIn 1s ease both;
+}
+
+.load-delay-1 { animation-delay: .2s; }
+.load-delay-2 { animation-delay: .4s; }
+.load-delay-3 { animation-delay: .6s; }
+
+@keyframes loadIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .load-in {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+        @media(max-width:900px) {
+            section {
+                padding: 64px 0
+            }
+
+            .hero-grid,
+            .split,
+            .director,
+            .donate-box {
+                grid-template-columns: 1fr
+            }
+
+            .hero-art {
+                display: none
+            }
+
+            .hero {
+                padding-top: 64px
+            }
+
+            .cards,
+            .news,
+            .three,
+            .pillars {
+                grid-template-columns: 1fr
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .why-grid div:nth-child(3) {
+                border-left: 0
+            }
+
+            .why-grid div:nth-child(n+3) {
+                border-top: 1px solid rgba(255, 255, 255, .16)
+            }
+
+            footer .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .links {
+                gap: 16px
+            }
+
+            .links a.hide-s {
+                display: none
+            }
+
+            .stat {
+                padding: 20px 12px 24px 0
+            }
+
+            .stat+.stat {
+                padding-left: 12px
+            }
+
+            .stat b {
+                font-size: 1.7rem
+            }
+
+            .portrait {
+                max-width: 340px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <nav aria-label="Main">
+                <a class="logo" href="#top" aria-label="Greynavies Foundation home">
+                    <img src="logo_dark.png" alt="" width="200"  loading="lazy">
+                <div class="links"><a href="#about">About</a><a href="#news">News</a><a class="btn btn-primary"
+                        href="#donate">Donate</a></div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" style="padding-bottom:0">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div>
+                        <h1>Every child learning. Every girl back in class.</h1>
+                        <p class="lead">Greynavies Foundation funds school fees, uniforms and mentorship so children can
+                            learn, and helps girls who dropped out return to the classroom and stay there.</p>
+                        <div class="cta"><a class="btn btn-primary" href="#donate">Donate now</a><a
+                                class="btn btn-ghost" href="#programmes">See our programmes</a></div>
+                    </div>
+                    <div class="hero-art">
+                        <img src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg" alt="Smiling girl in a silver headwrap" loading="eager">
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat"><b>1,200+</b><span>Children supported with fees and supplies</span></div>
+                    <div class="stat"><b>340</b><span>Girls returned to school</span></div>
+                    <div class="stat"><b>18</b><span>Partner schools and communities</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="wrap split">
+                <div class="mission">
+                    <h2>Education should never depend on who you are or where you live.</h2>
+                    <p>Greynavies Foundation is a non-profit organisation working so that every child can go to school
+                        and finish. We pay for the things that keep children out of class: fees, uniforms, books, and a
+                        safe way to get there.</p>
+                    <p>We pay particular attention to girls who have dropped out because of early pregnancy, household
+                        duties, or cost. We work with families and schools to bring them back, and we keep supporting
+                        them until they graduate.</p>
+                    <p style="margin-top:20px;font-weight:600;color:var(--blue)">Greynavies Foundation. Back to school,
+                        for good.</p>
+                </div>
+                <div class="photo">
+                    <img src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg" alt="Two health workers with children in the background" loading="lazy">
+                    <div class="quote-card">Keeping a girl in school is the surest way to lift a whole family.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="programmes" class="band">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2>Three ways we keep children learning</h2>
+                    <p class="lead">Every programme starts with one question: what is stopping this child from learning?
+                    </p>
+                </div>
+                <div class="cards">
+                    <article class="prog p1">
+                        <div class="top"><img src="img/beautiful-african-woman-holding-water-recipient_23-2149021952.jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z" />
+                                <path d="M12 6v13" />
+                            </svg></div>
+                        <div class="body">
+                            <h3>School Fees and Supplies</h3>
+                            <p>We cover tuition, uniforms and learning materials for children from low-income
+                                households, from primary through secondary school.</p><a href="#donate">Sponsor a
+                                child</a>
+                        </div>
+                    </article>
+                    <article class="prog p2">
+                        <div class="top"><img src="img/close-up-beautiful-smiley-african-girl_23-2148860418.jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="3.5" />
+                                <path d="M5 20c0-4 3-6 7-6s7 2 7 6" />
+                                <path d="M17 4l1.5 1.5L21 3" />
+                            </svg></div>
+                        <div class="body">
+                            <h3>Girls Back to School</h3>
+                            <p>Home visits, re-enrolment, catch-up classes and a mentor for each girl who returns after
+                                dropping out.</p><a href="#donate">Support a girl</a>
+                        </div>
+                    </article>
+                    <article class="prog p3">
+                        <div class="top"><img src="img/happy-woman-outdoors-medium-shot_23-2148761554(1).jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-5 9 5-9 5z" />
+                                <path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.500 5-3v-4.500" />
+                            </svg></div>
+                        <div class="body">
+                            <h3>Mentorship and Pathways</h3>
+                            <p>Life skills, career guidance and scholarships that help students move from the classroom
+                                into training or work.</p><a href="#involved">Become a mentor</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2>How we make the difference last</h2>
+                    <p class="lead">Our work follows six commitments, guided by what families and teachers tell us.</p>
+                </div>
+                <div class="pillars">
+                    <div class="pillar">
+                        <div class="ic">1</div>
+                        <div>
+                            <h3>Early learning</h3>
+                            <p>Safe, well-resourced places for young children to start school ready.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="ic">2</div>
+                        <div>
+                            <h3>Girls’ re-entry</h3>
+                            <p>Clear pathways for girls to return after pregnancy, marriage or hardship.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="ic">3</div>
+                        <div>
+                            <h3>Fees and materials</h3>
+                            <p>No child sent home for unpaid fees or a missing uniform.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="ic">4</div>
+                        <div>
+                            <h3>Teacher support</h3>
+                            <p>Training and supplies so classrooms can do more with what they have.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="ic">5</div>
+                        <div>
+                            <h3>Family engagement</h3>
+                            <p>Working with parents and guardians so school stays a priority at home.</p>
+                        </div>
+                    </div>
+                    <div class="pillar">
+                        <div class="ic">6</div>
+                        <div>
+                            <h3>Health and safety</h3>
+                            <p>Sanitary supplies, clean water and safe routes that keep girls attending.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="band">
+            <div class="wrap director">
+                <div class="portrait"><img src="img/founder.jpg" alt="Founder and Chairperson of Greynavies Foundation" loading="lazy"></div>
+                <div>
+                    <h2>A letter from our founder</h2>
+                    <p class="lead" style="margin-top:20px">I met my first student who had left school at fourteen. She
+                        was not lacking ability. She was lacking a uniform and a reason to believe the door was still
+                        open. We started Greynavies to hold that door open.</p>
+                    <blockquote>No child should have to choose between a meal and a classroom.</blockquote>
+                    <p style="font-weight:600">Founder and Chairperson</p>
+                    <p class="meta">Greynavies Foundation</p>
+                    <a class="btn btn-line" style="margin-top:24px" href="#about">Read our story</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="why">
+            <div class="wrap">
+                <h2>Why this work matters</h2>
+                <p class="lead" style="margin-top:16px">Millions of children are out of school because of cost, distance
+                    and expectations placed on girls. Small, steady support changes that.</p>
+                <div class="why-grid">
+                    <div>
+                        <h3>Access</h3>
+                        <p>Fees, books and transport stop being reasons to stay home.</p>
+                    </div>
+                    <div>
+                        <h3>Safety</h3>
+                        <p>Girls get safe routes, clean facilities and trusted adults.</p>
+                    </div>
+                    <div>
+                        <h3>Belonging</h3>
+                        <p>Mentors who check in and celebrate every term completed.</p>
+                    </div>
+                    <div>
+                        <h3>Futures</h3>
+                        <p>Graduates who go on to training, work and leadership.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="news">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2>News from the field</h2><a class="btn btn-line" href="#news">View all news</a>
+                </div>
+                <div class="news">
+                    <article class="post">
+                        <div class="img" style="background:linear-gradient(135deg,#9ec3f7,#4a8bea)"><img src="img/full-shot-smiley-girl-posing-chair_23-2148860463.jpg" alt="" loading="lazy"></div>
+                        <div class="txt"><span class="meta">Programme update · Nov 2026</span>
+                            <h3>Eighty girls return for the new school term</h3>
+                            <p>Home visits and community meetings brought dozens of girls back to class this term.</p><a
+                                href="#news" style="color:var(--blue);font-weight:600;margin-top:auto">Read article</a>
+                        </div>
+                    </article>
+                    <article class="post">
+                        <div class="img" style="background:linear-gradient(135deg,#c9d3df,#7b8ca1)"><img src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg" alt="" loading="lazy"></div>
+                        <div class="txt"><span class="meta">Partnership · Oct 2026</span>
+                            <h3>New school partnerships bring books to six more communities</h3>
+                            <p>Donated textbooks and reading corners are now open in six rural schools.</p><a
+                                href="#news" style="color:var(--blue);font-weight:600;margin-top:auto">Read article</a>
+                        </div>
+                    </article>
+                    <article class="post">
+                        <div class="img" style="background:linear-gradient(135deg,#1f5fbf,#0e2747)"><img src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg" alt="" loading="lazy"></div>
+                        <div class="txt"><span class="meta">Stories · Oct 2026</span>
+                            <h3>From dropping out to the honour roll</h3>
+                            <p>One student shares what it took to return to school and finish at the top of her class.
+                            </p><a href="#news" style="color:var(--blue);font-weight:600;margin-top:auto">Read
+                                article</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="donate" class="donate">
+            <div class="wrap donate-box">
+                <div>
+                    <h2>Your gift keeps a child in school</h2>
+                    <p class="lead">Every donation goes to fees, uniforms, mentoring and re-entry support. Monthly gifts
+                        let us plan a child’s whole school year.</p>
+                </div>
+                <div class="panel" role="group" aria-label="Donation">
+                    <div class="freq"><button class="chip" aria-pressed="false" data-f="once">One-time</button><button
+                            class="chip" aria-pressed="true" data-f="monthly">Monthly</button></div>
+                    <div class="amts"><button class="chip" aria-pressed="false">$10</button><button class="chip"
+                            aria-pressed="true">$25</button><button class="chip"
+                            aria-pressed="false">$50</button><button class="chip" aria-pressed="false">$100</button>
+                    </div>
+                    <label class="meta" for="custom">Or enter another amount (USD)</label>
+                    <input id="custom" type="number" min="1" inputmode="decimal" placeholder="Other amount"
+                        style="margin-top:6px">
+                    <div class="impact" id="impact"></div>
+                    <button class="btn btn-primary" id="give">Donate</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="involved">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2>Other ways to help</h2>
+                    <p class="lead">Not ready to give? You can still change a child’s year.</p>
+                </div>
+                <div class="three">
+                    <div class="act">
+                        <h3>Volunteer</h3>
+                        <p>Tutor, mentor or help at a community event.</p><a href="#involved">Sign up to volunteer</a>
+                    </div>
+                    <div class="act">
+                        <h3>Partner with us</h3>
+                        <p>Schools, companies and funders working together reach further.</p><a href="#involved">Start a
+                            conversation</a>
+                    </div>
+                    <div class="act">
+                        <h3>Spread the word</h3>
+                        <p>Share our stories and start a fundraiser with friends.</p><a href="#involved">Start a
+                            fundraiser</a>
+                    </div>
+                </div>
+                <div class="partners"><span>Schools</span><span>Community groups</span><span>Local
+                        businesses</span><span>Development partners</span></div>
+            </div>
+        </section>
+
+        <div class="sub">
+            <div class="wrap sub-row">
+                <div>
+                    <h3>Follow our progress</h3>
+                    <p class="lead">Termly updates, stories and ways to help. No spam.</p>
+                </div>
+                <form id="nl"><input type="email" required placeholder="Email address"
+                        aria-label="Email address"><button class="btn btn-primary">Subscribe</button></form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="grid">
+                <div>
+                    <div class="logo" style="color:#fff">
+                        <img src="logo_white.png" alt="" width="200"  loading="lazy">
+                    </div>
+                </div>
+                <div>
+                    <h4>Explore</h4><a href="#about">About</a><a href="#programmes">Programmes</a><a
+                        href="#news">News</a>
+                </div>
+                <div>
+                    <h4>Get involved</h4><a href="#donate">Donate</a><a href="#involved">Volunteer</a><a
+                        href="#involved">Partner with us</a>
+                </div>
+                <div>
+                    <h4>Contact</h4><a href="mailto:hello@greynavies.org">hello@greynavies.org</a><a href="#top">Follow
+                        us on social media</a>
+                </div>
+            </div>
+            <div class="copy"><span>© 2026 Greynavies Foundation. All rights reserved.</span><span>Privacy ·
+                    Terms</span></div>
+        </div>
+    </footer>
+    
+
+    <script>
+        
+        (function () {
+            var amt = 25, freq = "monthly";
+            var impact = document.getElementById("impact"), custom = document.getElementById("custom");
+            function render() {
+                var m = freq === "monthly" ? " every month" : "";
+                var t = amt >= 100 ? "covers a girl’s full year of fees, uniform and books" : amt >= 50 ? "covers a term of fees and supplies for one child" : amt >= 25 ? "buys a uniform and school supplies for one child" : "buys books and stationery for a term";
+                impact.textContent = "$" + amt + m + " " + t + ".";
+            }
+            function pick(group, fn) { group.forEach(function (b) { b.addEventListener("click", function () { group.forEach(function (x) { x.setAttribute("aria-pressed", "false") }); b.setAttribute("aria-pressed", "true"); fn(b) }) }) }
+            pick([].slice.call(document.querySelectorAll(".freq .chip")), function (b) { freq = b.dataset.f; render() });
+            pick([].slice.call(document.querySelectorAll(".amts .chip")), function (b) { amt = parseInt(b.textContent.slice(1), 10); custom.value = ""; render() });
+            custom.addEventListener("input", function () { var v = parseFloat(custom.value); if (v > 0) { amt = Math.round(v);[].slice.call(document.querySelectorAll(".amts .chip")).forEach(function (x) { x.setAttribute("aria-pressed", "false") }); render() } });
+            function toast(s) { var t = document.getElementById("toast"); t.textContent = s; t.classList.add("on"); setTimeout(function () { t.classList.remove("on") }, 3200) }
+            document.getElementById("give").addEventListener("click", function () { toast("Thank you. Payment setup is the next step to connect.") });
+            document.getElementById("nl").addEventListener("submit", function (e) { e.preventDefault(); e.target.reset(); toast("You’re subscribed. Thank you.") });
+            render();
+        })();
+
+        
+    </script>
+</body>
+
+</html>
