@@ -178,6 +178,7 @@
         }
 
         nav {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -191,6 +192,11 @@
             font-family: Sans-serif;
             font-weight: 600;
             font-size: 1.2rem
+        }
+
+        .logo img {
+            max-width: 100%;
+            height: auto
         }
 
         .logo small {
@@ -209,6 +215,33 @@
 
         .links a:not(.btn):hover {
             color: var(--blue)
+        }
+
+        /* mobile menu button */
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            transition: border-color .15s, color .15s
+        }
+
+        .nav-toggle:hover,
+        .nav-toggle[aria-expanded="true"] {
+            border-color: var(--blue2);
+            color: var(--blue)
+        }
+
+        .nav-toggle svg {
+            display: block
         }
 
         /* hero */
@@ -815,6 +848,9 @@
             color: #fff;
             padding: 14px 22px;
             border-radius: 12px;
+            width: max-content;
+            max-width: calc(100% - 32px);
+            text-align: center;
             opacity: 0;
             pointer-events: none;
             transition: .25s;
@@ -979,6 +1015,236 @@
             }
         }
 
+        /* =========================================================
+           RESPONSIVE REFINEMENTS
+           ========================================================= */
+
+        @media(max-width:900px) {
+            .wrap { padding: 0 20px }
+
+            .hero-grid,
+            .split,
+            .director,
+            .donate-box { gap: 44px }
+
+            .sec-head {
+                margin-bottom: 36px;
+                gap: 20px;
+                align-items: flex-start
+            }
+
+            .why-grid div { padding: 24px }
+
+            .prog .top { height: 175px }
+        }
+
+        /* ---- tablet / mobile nav ---- */
+        @media(max-width:760px) {
+
+            .nav-toggle { display: inline-flex }
+
+            nav { height: 64px }
+
+            .logo img { width: 150px }
+
+            .links {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 2px;
+                padding: 10px;
+                background: var(--bg);
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                box-shadow: 0 18px 40px rgba(14, 39, 71, .18);
+                font-size: 1rem
+            }
+
+            .links.open { display: flex }
+
+            .links a:not(.btn) {
+                padding: 12px 14px;
+                border-radius: 10px;
+                font-weight: 500
+            }
+
+            .links a:not(.btn):hover {
+                background: var(--mist);
+                color: var(--blue)
+            }
+
+            .links .btn {
+                justify-content: center;
+                margin-top: 8px
+            }
+
+            .links a.hide-s { display: block }
+
+            .hero-grid { gap: 24px }
+
+            .director { gap: 40px }
+
+            .donate-box { gap: 36px }
+        }
+
+        /* ---- phones ---- */
+        @media(max-width:600px) {
+
+            .wrap { padding: 0 18px }
+
+            section { padding: 52px 0 }
+
+            .hero { padding-top: 48px }
+
+            .hero p.lead {
+                font-size: 1.05rem;
+                margin: 18px 0 26px
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                margin-top: 44px
+            }
+
+            .stat {
+                padding: 18px 0
+            }
+
+            .stat+.stat {
+                padding-left: 0;
+                border-left: 0;
+                border-top: 1px solid rgba(255, 255, 255, .18)
+            }
+
+            .stat b { font-size: 1.9rem }
+
+            .sec-head {
+                margin-bottom: 28px;
+                gap: 14px
+            }
+
+            .sec-head .btn { align-self: flex-start }
+
+            .prog .body { padding: 22px }
+
+            .prog .top { height: 165px }
+
+            .pillar {
+                padding: 20px 0;
+                gap: 14px
+            }
+
+            blockquote {
+                font-size: 1.2rem;
+                margin: 20px 0
+            }
+
+            .quote-card {
+                left: 14px;
+                right: 14px;
+                bottom: 14px;
+                padding: 16px 18px;
+                font-size: 1rem;
+                border-radius: 14px
+            }
+
+            .photo { aspect-ratio: 4/3.4 }
+
+            .portrait { max-width: 280px }
+
+            .panel {
+                padding: 22px;
+                border-radius: 20px
+            }
+
+            .amts { gap: 8px }
+
+            .post .img { height: 190px }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+                margin-top: 32px
+            }
+
+            .why-grid div {
+                padding: 22px
+            }
+
+            .why-grid div+div {
+                border-left: 0;
+                border-top: 1px solid rgba(255, 255, 255, .16)
+            }
+
+            .act { padding: 24px }
+
+            .sub { padding: 44px 0 }
+
+            .sub-row { gap: 20px }
+
+            .sub form {
+                min-width: 0;
+                max-width: 100%;
+                width: 100%
+            }
+
+            footer { padding: 48px 0 28px }
+
+            footer .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px
+            }
+
+            footer .grid>div:first-child {
+                grid-column: 1 / -1
+            }
+
+            footer .copy {
+                margin-top: 32px;
+                font-size: .8rem
+            }
+        }
+
+        /* ---- small phones ---- */
+        @media(max-width:420px) {
+
+            .wrap { padding: 0 16px }
+
+            .cta { gap: 10px }
+
+            .cta .btn {
+                flex: 1 1 100%;
+                justify-content: center
+            }
+
+            .amts {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .freq .chip { font-size: .95rem }
+
+            .pillar { grid-template-columns: 40px 1fr }
+
+            .pillar .ic {
+                width: 40px;
+                height: 40px
+            }
+
+            .sub form { flex-direction: column }
+
+            .sub form .btn { justify-content: center }
+
+            footer .grid { grid-template-columns: 1fr }
+
+            .partners span {
+                padding: 8px 16px;
+                font-size: .9rem
+            }
+        }
+
         @media(prefers-reduced-motion:reduce) {
             * {
                 transition: none !important;
@@ -993,9 +1259,17 @@
         <div class="wrap">
             <nav aria-label="Main">
                 <a class="logo" href="#top" aria-label="Greynavies Foundation home">
-                    <img src="logo_dark.png" alt="" width="200"  loading="lazy">
-                <div class="links"><a href="#about">About</a><a href="#news">News</a><a class="btn btn-primary"
-                        href="#donate">Donate</a></div>
+                    <img src="logo_dark.png" alt="" width="200" loading="lazy">
+                </a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links"
+                    aria-label="Open menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+                <div class="links" id="primary-links"><a href="#about">About</a><a href="#news">News</a><a
+                        class="btn btn-primary" href="#donate">Donate</a></div>
             </nav>
         </div>
     </header>
@@ -1330,6 +1604,29 @@
             document.getElementById("give").addEventListener("click", function () { toast("Thank you. Payment setup is the next step to connect.") });
             document.getElementById("nl").addEventListener("submit", function (e) { e.preventDefault(); e.target.reset(); toast("You’re subscribed. Thank you.") });
             render();
+
+            /* ---- mobile navigation ---- */
+            var navToggle = document.querySelector(".nav-toggle");
+            var menu = document.getElementById("primary-links");
+            if (navToggle && menu) {
+                function closeMenu() {
+                    menu.classList.remove("open");
+                    navToggle.setAttribute("aria-expanded", "false");
+                }
+                navToggle.addEventListener("click", function () {
+                    var open = menu.classList.toggle("open");
+                    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+                });
+                menu.addEventListener("click", function (e) {
+                    if (e.target.closest("a")) closeMenu();
+                });
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") closeMenu();
+                });
+                window.addEventListener("resize", function () {
+                    if (window.innerWidth > 760) closeMenu();
+                });
+            }
         })();
 
         
