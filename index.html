@@ -310,7 +310,11 @@
 
 
         /* real photos */
-        .hero-art img, .photo > img, .prog .top img, .portrait img, .post .img img {
+        .hero-art img,
+        .photo>img,
+        .prog .top img,
+        .portrait img,
+        .post .img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -327,7 +331,7 @@
             object-position: 50% 30%
         }
 
-        .photo > img {
+        .photo>img {
             position: absolute;
             inset: 0;
             object-position: 30% 25%
@@ -350,12 +354,25 @@
             background: linear-gradient(180deg, transparent 40%, var(--tint))
         }
 
-        .p3 .top img { object-position: 50% 28% }
-        .p1 .top img { object-position: 50% 35% }
+        .p3 .top img {
+            object-position: 50% 28%
+        }
 
-        .p1 { --tint: rgba(26, 37, 53, .55) }
-        .p2 { --tint: rgba(20, 64, 127, .5) }
-        .p3 { --tint: rgba(70, 84, 106, .5) }
+        .p1 .top img {
+            object-position: 50% 35%
+        }
+
+        .p1 {
+            --tint: rgba(26, 37, 53, .55)
+        }
+
+        .p2 {
+            --tint: rgba(20, 64, 127, .5)
+        }
+
+        .p3 {
+            --tint: rgba(70, 84, 106, .5)
+        }
 
         .prog .top svg {
             position: absolute;
@@ -864,88 +881,106 @@
 
         /* ===== Scroll & Load Animations ===== */
 
-/* Initial hidden state */
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(.2, .65, .3, 1);
-}
+        /* Initial hidden state */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(.2, .65, .3, 1);
+        }
 
-/* When element enters viewport */
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
+        /* When element enters viewport */
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-/* Different animation directions */
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-45px);
-    transition: opacity .8s ease, transform .8s ease;
-}
+        /* Different animation directions */
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
 
-.reveal-right {
-    opacity: 0;
-    transform: translateX(45px);
-    transition: opacity .8s ease, transform .8s ease;
-}
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
 
-.reveal-scale {
-    opacity: 0;
-    transform: scale(.92);
-    transition: opacity .8s ease, transform .8s ease;
-}
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(.92);
+            transition: opacity .8s ease, transform .8s ease;
+        }
 
-.reveal-left.active,
-.reveal-right.active,
-.reveal-scale.active {
-    opacity: 1;
-    transform: translate(0) scale(1);
-}
+        .reveal-left.active,
+        .reveal-right.active,
+        .reveal-scale.active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
 
-/* Staggered animation delays */
-.delay-1 { transition-delay: .15s; }
-.delay-2 { transition-delay: .3s; }
-.delay-3 { transition-delay: .45s; }
+        /* Staggered animation delays */
+        .delay-1 {
+            transition-delay: .15s;
+        }
 
-/* Initial page load */
-.load-in {
-    animation: loadIn 1s ease both;
-}
+        .delay-2 {
+            transition-delay: .3s;
+        }
 
-.load-delay-1 { animation-delay: .2s; }
-.load-delay-2 { animation-delay: .4s; }
-.load-delay-3 { animation-delay: .6s; }
+        .delay-3 {
+            transition-delay: .45s;
+        }
 
-@keyframes loadIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        /* Initial page load */
+        .load-in {
+            animation: loadIn 1s ease both;
+        }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .reveal-left,
-    .reveal-right,
-    .reveal-scale {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+        .load-delay-1 {
+            animation-delay: .2s;
+        }
 
-    .load-in {
-        animation: none;
-        opacity: 1;
-    }
-}
+        .load-delay-2 {
+            animation-delay: .4s;
+        }
+
+        .load-delay-3 {
+            animation-delay: .6s;
+        }
+
+        @keyframes loadIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+
+            .reveal,
+            .reveal-left,
+            .reveal-right,
+            .reveal-scale {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .load-in {
+                animation: none;
+                opacity: 1;
+            }
+        }
 
         @media(max-width:900px) {
             section {
@@ -1020,12 +1055,16 @@
            ========================================================= */
 
         @media(max-width:900px) {
-            .wrap { padding: 0 20px }
+            .wrap {
+                padding: 0 20px
+            }
 
             .hero-grid,
             .split,
             .director,
-            .donate-box { gap: 44px }
+            .donate-box {
+                gap: 44px
+            }
 
             .sec-head {
                 margin-bottom: 36px;
@@ -1033,19 +1072,29 @@
                 align-items: flex-start
             }
 
-            .why-grid div { padding: 24px }
+            .why-grid div {
+                padding: 24px
+            }
 
-            .prog .top { height: 175px }
+            .prog .top {
+                height: 175px
+            }
         }
 
         /* ---- tablet / mobile nav ---- */
         @media(max-width:760px) {
 
-            .nav-toggle { display: inline-flex }
+            .nav-toggle {
+                display: inline-flex
+            }
 
-            nav { height: 64px }
+            nav {
+                height: 64px
+            }
 
-            .logo img { width: 150px }
+            .logo img {
+                width: 150px
+            }
 
             .links {
                 position: absolute;
@@ -1064,7 +1113,9 @@
                 font-size: 1rem
             }
 
-            .links.open { display: flex }
+            .links.open {
+                display: flex
+            }
 
             .links a:not(.btn) {
                 padding: 12px 14px;
@@ -1082,23 +1133,37 @@
                 margin-top: 8px
             }
 
-            .links a.hide-s { display: block }
+            .links a.hide-s {
+                display: block
+            }
 
-            .hero-grid { gap: 24px }
+            .hero-grid {
+                gap: 24px
+            }
 
-            .director { gap: 40px }
+            .director {
+                gap: 40px
+            }
 
-            .donate-box { gap: 36px }
+            .donate-box {
+                gap: 36px
+            }
         }
 
         /* ---- phones ---- */
         @media(max-width:600px) {
 
-            .wrap { padding: 0 18px }
+            .wrap {
+                padding: 0 18px
+            }
 
-            section { padding: 52px 0 }
+            section {
+                padding: 52px 0
+            }
 
-            .hero { padding-top: 48px }
+            .hero {
+                padding-top: 48px
+            }
 
             .hero p.lead {
                 font-size: 1.05rem;
@@ -1120,18 +1185,26 @@
                 border-top: 1px solid rgba(255, 255, 255, .18)
             }
 
-            .stat b { font-size: 1.9rem }
+            .stat b {
+                font-size: 1.9rem
+            }
 
             .sec-head {
                 margin-bottom: 28px;
                 gap: 14px
             }
 
-            .sec-head .btn { align-self: flex-start }
+            .sec-head .btn {
+                align-self: flex-start
+            }
 
-            .prog .body { padding: 22px }
+            .prog .body {
+                padding: 22px
+            }
 
-            .prog .top { height: 165px }
+            .prog .top {
+                height: 165px
+            }
 
             .pillar {
                 padding: 20px 0;
@@ -1152,18 +1225,26 @@
                 border-radius: 14px
             }
 
-            .photo { aspect-ratio: 4/3.4 }
+            .photo {
+                aspect-ratio: 4/3.4
+            }
 
-            .portrait { max-width: 280px }
+            .portrait {
+                max-width: 280px
+            }
 
             .panel {
                 padding: 22px;
                 border-radius: 20px
             }
 
-            .amts { gap: 8px }
+            .amts {
+                gap: 8px
+            }
 
-            .post .img { height: 190px }
+            .post .img {
+                height: 190px
+            }
 
             .why-grid {
                 grid-template-columns: 1fr;
@@ -1179,11 +1260,17 @@
                 border-top: 1px solid rgba(255, 255, 255, .16)
             }
 
-            .act { padding: 24px }
+            .act {
+                padding: 24px
+            }
 
-            .sub { padding: 44px 0 }
+            .sub {
+                padding: 44px 0
+            }
 
-            .sub-row { gap: 20px }
+            .sub-row {
+                gap: 20px
+            }
 
             .sub form {
                 min-width: 0;
@@ -1191,7 +1278,9 @@
                 width: 100%
             }
 
-            footer { padding: 48px 0 28px }
+            footer {
+                padding: 48px 0 28px
+            }
 
             footer .grid {
                 grid-template-columns: 1fr 1fr;
@@ -1211,9 +1300,13 @@
         /* ---- small phones ---- */
         @media(max-width:420px) {
 
-            .wrap { padding: 0 16px }
+            .wrap {
+                padding: 0 16px
+            }
 
-            .cta { gap: 10px }
+            .cta {
+                gap: 10px
+            }
 
             .cta .btn {
                 flex: 1 1 100%;
@@ -1224,20 +1317,30 @@
                 grid-template-columns: repeat(2, 1fr)
             }
 
-            .freq .chip { font-size: .95rem }
+            .freq .chip {
+                font-size: .95rem
+            }
 
-            .pillar { grid-template-columns: 40px 1fr }
+            .pillar {
+                grid-template-columns: 40px 1fr
+            }
 
             .pillar .ic {
                 width: 40px;
                 height: 40px
             }
 
-            .sub form { flex-direction: column }
+            .sub form {
+                flex-direction: column
+            }
 
-            .sub form .btn { justify-content: center }
+            .sub form .btn {
+                justify-content: center
+            }
 
-            footer .grid { grid-template-columns: 1fr }
+            footer .grid {
+                grid-template-columns: 1fr
+            }
 
             .partners span {
                 padding: 8px 16px;
@@ -1263,13 +1366,17 @@
                 </a>
                 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links"
                     aria-label="Open menu">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
                         <path d="M4 7h16M4 12h16M4 17h16" />
                     </svg>
                 </button>
-                <div class="links" id="primary-links"><a href="#about">About</a><a href="#news">News</a><a
-                        class="btn btn-primary" href="#donate">Donate</a></div>
+                <div class="links" id="primary-links">
+                    <a href="#about">About</a><a href="#news">News</a>
+                    <a href="#about">About</a><a href="#news">Contact</a>
+                    <a href="#about">About</a><a href="#news">Gallery</a>
+                    <a class="btn btn-primary" href="#donate">Donate</a>
+                </div>
             </nav>
         </div>
     </header>
@@ -1286,7 +1393,8 @@
                                 class="btn btn-ghost" href="#programmes">See our programmes</a></div>
                     </div>
                     <div class="hero-art">
-                        <img src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg" alt="Smiling girl in a silver headwrap" loading="eager">
+                        <img src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg"
+                            alt="Smiling girl in a silver headwrap" loading="eager">
                     </div>
                 </div>
                 <div class="stats">
@@ -1311,7 +1419,8 @@
                         for good.</p>
                 </div>
                 <div class="photo">
-                    <img src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg" alt="Two health workers with children in the background" loading="lazy">
+                    <img src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg"
+                        alt="Two health workers with children in the background" loading="lazy">
                     <div class="quote-card">Keeping a girl in school is the surest way to lift a whole family.</div>
                 </div>
             </div>
@@ -1326,7 +1435,9 @@
                 </div>
                 <div class="cards">
                     <article class="prog p1">
-                        <div class="top"><img src="img/beautiful-african-woman-holding-water-recipient_23-2149021952.jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                        <div class="top"><img
+                                src="img/beautiful-african-woman-holding-water-recipient_23-2149021952.jpg" alt=""
+                                loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
                                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z" />
                                 <path d="M12 6v13" />
@@ -1339,7 +1450,8 @@
                         </div>
                     </article>
                     <article class="prog p2">
-                        <div class="top"><img src="img/close-up-beautiful-smiley-african-girl_23-2148860418.jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                        <div class="top"><img src="img/close-up-beautiful-smiley-african-girl_23-2148860418.jpg" alt=""
+                                loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
                                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="8" r="3.5" />
                                 <path d="M5 20c0-4 3-6 7-6s7 2 7 6" />
@@ -1352,7 +1464,8 @@
                         </div>
                     </article>
                     <article class="prog p3">
-                        <div class="top"><img src="img/happy-woman-outdoors-medium-shot_23-2148761554(1).jpg" alt="" loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                        <div class="top"><img src="img/happy-woman-outdoors-medium-shot_23-2148761554(1).jpg" alt=""
+                                loading="lazy"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff"
                                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M3 9l9-5 9 5-9 5z" />
                                 <path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.500 5-3v-4.500" />
@@ -1422,7 +1535,8 @@
 
         <section class="band">
             <div class="wrap director">
-                <div class="portrait"><img src="img/founder.jpg" alt="Founder and Chairperson of Greynavies Foundation" loading="lazy"></div>
+                <div class="portrait"><img src="img/founder.jpg" alt="Founder and Chairperson of Greynavies Foundation"
+                        loading="lazy"></div>
                 <div>
                     <h2>A letter from our founder</h2>
                     <p class="lead" style="margin-top:20px">I met my first student who had left school at fourteen. She
@@ -1469,7 +1583,9 @@
                 </div>
                 <div class="news">
                     <article class="post">
-                        <div class="img" style="background:linear-gradient(135deg,#9ec3f7,#4a8bea)"><img src="img/full-shot-smiley-girl-posing-chair_23-2148860463.jpg" alt="" loading="lazy"></div>
+                        <div class="img" style="background:linear-gradient(135deg,#9ec3f7,#4a8bea)"><img
+                                src="img/full-shot-smiley-girl-posing-chair_23-2148860463.jpg" alt="" loading="lazy">
+                        </div>
                         <div class="txt"><span class="meta">Programme update · Nov 2026</span>
                             <h3>Eighty girls return for the new school term</h3>
                             <p>Home visits and community meetings brought dozens of girls back to class this term.</p><a
@@ -1477,7 +1593,9 @@
                         </div>
                     </article>
                     <article class="post">
-                        <div class="img" style="background:linear-gradient(135deg,#c9d3df,#7b8ca1)"><img src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg" alt="" loading="lazy"></div>
+                        <div class="img" style="background:linear-gradient(135deg,#c9d3df,#7b8ca1)"><img
+                                src="img/africa-humanitarian-aid-doctors-together_23-2149117875.jpg" alt=""
+                                loading="lazy"></div>
                         <div class="txt"><span class="meta">Partnership · Oct 2026</span>
                             <h3>New school partnerships bring books to six more communities</h3>
                             <p>Donated textbooks and reading corners are now open in six rural schools.</p><a
@@ -1485,7 +1603,9 @@
                         </div>
                     </article>
                     <article class="post">
-                        <div class="img" style="background:linear-gradient(135deg,#1f5fbf,#0e2747)"><img src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg" alt="" loading="lazy"></div>
+                        <div class="img" style="background:linear-gradient(135deg,#1f5fbf,#0e2747)"><img
+                                src="img/close-up-smiley-african-girl-portrait_23-2148860469.jpg" alt="" loading="lazy">
+                        </div>
                         <div class="txt"><span class="meta">Stories · Oct 2026</span>
                             <h3>From dropping out to the honour roll</h3>
                             <p>One student shares what it took to return to school and finish at the top of her class.
@@ -1564,7 +1684,7 @@
             <div class="grid">
                 <div>
                     <div class="logo" style="color:#fff">
-                        <img src="logo_white.png" alt="" width="200"  loading="lazy">
+                        <img src="logo_white.png" alt="" width="200" loading="lazy">
                     </div>
                 </div>
                 <div>
@@ -1584,10 +1704,10 @@
                     Terms</span></div>
         </div>
     </footer>
-    
+
 
     <script>
-        
+
         (function () {
             var amt = 25, freq = "monthly";
             var impact = document.getElementById("impact"), custom = document.getElementById("custom");
@@ -1629,7 +1749,7 @@
             }
         })();
 
-        
+
     </script>
 </body>
 
